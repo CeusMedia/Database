@@ -8,32 +8,76 @@
 [![Package version](https://img.shields.io/packagist/v/ceus-media/database.svg?style=flat-square)](https://packagist.org/packages/ceus-media/database)
 [![License](https://img.shields.io/packagist/l/ceus-media/database.svg?style=flat-square)](https://packagist.org/packages/ceus-media/database)
 
-PHP database access
+PHP database access for MySQL and MariaDB (and other PDO drivers): an enhanced PDO connection, a table abstraction with entities, caching and a compact condition syntax - and a query builder for everything beyond.
+
+```php
+use CeusMedia\Database\PDO\Connection;
+use CeusMedia\Database\PDO\DataSourceName;
+use CeusMedia\Database\PDO\Table;
+use CeusMedia\Database\OSQL\Client;
+
+class OrderTable extends Table
+{
+	protected string $name			= 'orders';
+	protected array $columns		= ['orderId', 'customerId', 'status', 'total', 'createdAt'];
+	protected string $primaryKey	= 'orderId';
+	protected array $indices		= ['customerId', 'status'];
+}
+
+$dsn	= DataSourceName::getInstance( 'mysql', 'shop' )->setUsername( 'user' )->setPassword( 'password' );
+$dbc	= new Connection( $dsn );
+$orders	= new OrderTable( $dbc );
+
+$orderId	= $orders->add( ['customerId' => 12, 'status' => 0, 'total' => 49.9] );
+$open		= $orders->getAll( ['status' => 0, 'total' => '>= 20'], ['createdAt' => 'DESC'], [0, 10] );
+
+$dbc->transaction( fn() => $orders->edit( $orderId, ['status' => 1] ) );
+
+$topCustomers	= ( new Client( $dbc ) )->select( 'orders AS o' )
+	->fields( 'c.name', 'SUM(o.total) AS sum' )
+	->join( 'customers AS c', 'o.customerId', 'c.customerId' )
+	->groupBy( 'c.name' )
+	->having( 'sum', 1000, '>' )
+	->all();
+```
 
 ## Installation
 
-### Composer
+Requirements: PHP 8.3 or newer, extension `pdo` and the PDO driver of your database, eg. `pdo_mysql`.
 
-Install this library using composer:
-
-```
-composer require ceus-media/Database
-```
-
-Within your code, load library:
-
-```php
-require_once 'vendor/autoload.php';
+```sh
+composer require ceus-media/database
 ```
 
 ## Modules
 
-This library offers two independent ways to work with a database:
+- **[PDO](src/PDO/README.md)** - an enhanced PDO connection with nestable transactions (`transaction()`), error and statement logging, connection pools and DSNs for many drivers, plus a table abstraction: CRUD without SQL, entities, JSON and DateTime columns, PSR-16 caching and a compact condition syntax (`'>= 10'`, `'%foo%'`, lists of values). See its [use cases and recipes](src/PDO/README.md#use-cases-and-recipes).
+- **[OSQL](src/OSQL/README.md)** - a query builder for MySQL and MariaDB: queries as objects, executed as prepared statements - for joins, `OR` groups and aggregates beyond the table abstraction.
 
-- **[PDO](src/PDO/README.md)** - an enhanced PDO wrapper: connections with transactions, logging and pooling, plus a table abstraction (CRUD, entities, caching, a small condition-value query language).
-- **[OSQL](src/OSQL/README.md)** - an object-oriented SQL query builder (`Select`, `Condition`, `Table`, `Client`) for building and executing queries as objects.
+In both modules, values are always quoted or bound, and column names, functions and aliases are validated against whitelists.
 
-See each module's own README for code examples.
+## Documentation
+
+A manual with guides, recipes and an API reference is built by MkDocs from `doc/Manual/`: run `composer dev:docs`, then open `doc/Site/index.html` - or `composer dev:docs-serve` for a live preview. Changes per version are listed in the [changelog](CHANGELOG.md).
+
+## Upgrading to 0.7.3
+
+Version 0.7.3 fixes SQL injections and silent errors, which needs some changes:
+
+- `PDO\BetterTable` is removed - use `PDO\Table`, which has all its methods.
+- `PDO\Connection\Base`, `Connection\Php81` and `Connection\Factory` are merged into `PDO\Connection` - use `new Connection()` and `Connection::LOG_LEVEL_*`.
+- Conditions with unknown columns raise a `DomainException` instead of being ignored.
+- Fields, groupings and having of `Table::getAll()` and related methods only accept columns, aliases and the aggregate functions `AVG`, `COUNT`, `MAX`, `MIN`, `SUM`. Having is given as map, eg. `['COUNT(*)' => '> 5']`.
+- Fetch mode `FETCH_INTO` fills a clone of the entity object per entry.
+- OSQL is rebuilt - see its [README](src/OSQL/README.md).
+
+See the [changelog](CHANGELOG.md) for all changes.
+
+## Deprecations
+
+These parts are deprecated and will be removed in version 0.8:
+
+- `CeusMedia\Database\DAO` - unmaintained and partly broken, use the PDO table abstraction instead.
 
 ## Development
 
@@ -45,3 +89,5 @@ Tests need a MySQL/MariaDB database: copy `test/config/test.ini.dist` to `test/c
 | `composer dev:phpunit` | unit tests, writing coverage reports to `doc/Test/` |
 | `composer dev:phpstan` | static analysis (level 9 + strict rules) |
 | `composer dev:test-syntax` | PHP syntax check |
+| `composer dev:docs` | generate API reference and build documentation (MkDocs) into `doc/Site/` |
+| `composer dev:docs-serve` | live preview of documentation on http://localhost:8000 |
