@@ -1,0 +1,684 @@
+/*  Ceus Media – MkDocs Material theme "Olymp"
+ *  Same look as ceusmedia.de: night sky with gold light for header, hero and footer,
+ *  ivory and marble for content, hairlines, inscription capitals and monospace as the technical layer.
+ *  Fonts come from the company CDN (no Google Fonts): Roboto for text, Fira Mono for code.
+ *  Source: CeusMediaWebsite/mkdocs-theme/ – copy with install.sh, do not edit the copies in the projects.
+ *  Rules: transitions only for colours, borders, shadows and small hover shifts – never sizes.
+ */
+@import url("https://cdn.ceusmedia.de/fonts/Roboto/roboto.css");
+@import url("https://cdn.ceusmedia.de/fonts/Fira/fira.css");
+
+:root {
+	--cm-night:				#050d16;
+	--cm-night2:			#0a1926;
+	--cm-night3:			#10283a;
+	--cm-brand:				#004163;
+	--cm-sky:				#9cc7e0;
+	--cm-gold:				#c9a24a;
+	--cm-gold-l:			#e9cf8a;
+	--cm-gold-d:			#8a6a22;
+	--cm-ivory:				#fbfaf6;
+	--cm-marble:			#f3efe6;
+	--cm-stone:				#e7e0d1;
+	--cm-line:				#e3dccd;
+	--cm-ink:				#121e28;
+	--cm-gold-grad:			linear-gradient(100deg, #b8892f 0%, #e9cf8a 45%, #c9a24a 70%, #f3dfa6 100%);
+
+	--md-text-font:			"Roboto";
+	--md-code-font:			"Fira Mono";
+
+	/*  header, tabs and drawer title are always night – in both schemes  */
+	--md-primary-fg-color:			var(--cm-night);
+	--md-primary-fg-color--light:	var(--cm-night3);
+	--md-primary-fg-color--dark:	#030810;
+	--md-primary-bg-color:			#ffffff;
+	--md-primary-bg-color--light:	rgba(255, 255, 255, .7);
+	--md-footer-bg-color:			var(--cm-night);
+	--md-footer-bg-color--dark:		#030810;
+}
+
+/*  light scheme: ivory and marble  */
+[data-md-color-scheme="default"] {
+	--md-default-bg-color:			var(--cm-ivory);
+	--md-default-fg-color:			rgba(18, 30, 40, .87);
+	--md-default-fg-color--light:	rgba(18, 30, 40, .6);
+	--md-default-fg-color--lighter:	rgba(18, 30, 40, .36);
+	--md-default-fg-color--lightest:	rgba(18, 30, 40, .1);
+	--md-typeset-color:				#24313b;
+	--md-typeset-a-color:			var(--cm-brand);
+	--md-accent-fg-color:			var(--cm-gold-d);
+	--md-accent-fg-color--transparent:	rgba(201, 162, 74, .12);
+	--md-code-bg-color:				var(--cm-marble);
+	--md-code-fg-color:				var(--cm-ink);
+	--md-typeset-mark-color:		rgba(233, 207, 138, .5);
+	--cm-card-bg:					#ffffff;
+	--cm-rule:						var(--cm-line);
+	--cm-label:						var(--cm-gold-d);
+}
+
+/*  dark scheme: the night sky everywhere  */
+[data-md-color-scheme="slate"] {
+	--md-hue:						210;
+	--md-default-bg-color:			#07121c;
+	--md-default-fg-color:			rgba(226, 234, 240, .86);
+	--md-default-fg-color--light:	rgba(226, 234, 240, .6);
+	--md-default-fg-color--lighter:	rgba(226, 234, 240, .34);
+	--md-default-fg-color--lightest:	rgba(226, 234, 240, .1);
+	--md-typeset-color:				rgba(226, 234, 240, .86);
+	--md-typeset-a-color:			var(--cm-sky);
+	--md-accent-fg-color:			var(--cm-gold-l);
+	--md-accent-fg-color--transparent:	rgba(233, 207, 138, .1);
+	--md-code-bg-color:				var(--cm-night2);
+	--md-code-fg-color:				#d4e2eb;
+	--md-typeset-mark-color:		rgba(201, 162, 74, .35);
+	--cm-card-bg:					var(--cm-night2);
+	--cm-rule:						rgba(201, 162, 74, .18);
+	--cm-label:						var(--cm-gold-l);
+}
+
+::selection {
+	background: var(--cm-gold-l);
+	color: var(--cm-ink);
+}
+
+/* ------------------------------------------------------------------ header & tabs */
+
+.md-header,
+.md-tabs {
+	background-color: var(--cm-night);
+	background-image: url("stars.svg");
+	background-size: cover;
+	color: #fff;
+}
+.md-header {
+	box-shadow: none;
+	border-bottom: 1px solid rgba(201, 162, 74, .22);
+}
+.md-header--shadow {
+	box-shadow: 0 .4rem 1.6rem rgba(0, 0, 0, .35);
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+	height: 1.6rem;
+	width: auto;
+}
+.md-header__topic:first-child {
+	font-weight: 400;
+	letter-spacing: .02em;
+}
+.md-tabs {
+	border-bottom: 1px solid rgba(201, 162, 74, .22);
+}
+.md-tabs__link {
+	font-size: .62rem;
+	font-weight: 400;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: #d3dde4;
+	opacity: .85;
+	transition: color .2s, opacity .2s;
+}
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+	color: var(--cm-gold-l);
+	opacity: 1;
+}
+.md-tabs__item--active .md-tabs__link {
+	box-shadow: inset 0 -1px 0 var(--cm-gold);
+}
+
+/*  search on the dark header  */
+.md-search__form {
+	background: rgba(255, 255, 255, .06);
+	border: 1px solid rgba(233, 207, 138, .22);
+	border-radius: 2px;
+	transition: background-color .2s, border-color .2s;
+}
+.md-search__form:hover {
+	background: rgba(255, 255, 255, .1);
+	border-color: rgba(233, 207, 138, .45);
+}
+[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+	border-radius: 2px 2px 0 0;
+}
+
+/*  theme switch: labelled button like the "Design" switch on ceusmedia.de  */
+.md-header__option {
+	margin: 0 .4rem;
+}
+.md-header__option > .md-header__button:not([hidden]),
+.md-header__option > .md-option:checked + .md-header__button:not([hidden]) {
+	display: inline-flex;
+	flex-direction: row;
+	white-space: nowrap;
+}
+.md-header__option > .md-header__button {
+	align-items: center;
+	gap: .35rem;
+	margin: 0;
+	padding: .3rem .65rem;
+	border: 1px solid rgba(233, 207, 138, .3);
+	border-radius: 2px;
+	background: transparent;
+	color: #d3dde4;
+	transition: color .2s, border-color .2s;
+}
+.md-header__option > .md-header__button:hover {
+	color: var(--cm-gold-l);
+	border-color: var(--cm-gold-l);
+	opacity: 1;
+}
+.md-header__option > .md-header__button::after {
+	font-size: .55rem;
+	font-weight: 400;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	content: "System";
+}
+.md-header__option > label[title^="Theme: light"]::after { content: "Light"; }
+.md-header__option > label[title^="Theme: dark"]::after { content: "Dark"; }
+@media screen and (max-width: 44.9375em) {
+	.md-header__option > .md-header__button::after {
+		display: none;
+	}
+}
+
+/*  meander band (Greek key = circuit trace) under the header block:
+ *  below the tabs where they are shown, otherwise below the header  */
+.md-container::before {
+	content: "";
+	display: block;
+	height: 12px;
+	background: var(--cm-night) url("meander.svg") repeat-x 0 0 / 12px 12px;
+}
+@media screen and (min-width: 76.25em) {
+	.md-container:has(> .md-tabs)::before {
+		display: none;
+	}
+	.md-tabs {
+		padding-bottom: 12px;
+		background-image: url("meander.svg"), url("stars.svg");
+		background-repeat: repeat-x, no-repeat;
+		background-position: left bottom, center;
+		background-size: 12px 12px, cover;
+		border-bottom: 0;
+	}
+}
+
+/* ------------------------------------------------------------------ navigation */
+
+.md-nav__title {
+	font-size: .58rem;
+	font-weight: 500;
+	letter-spacing: .24em;
+	text-transform: uppercase;
+	color: var(--cm-label);
+}
+.md-nav--primary > .md-nav__title,
+.md-nav--primary > .md-nav__title[for="__drawer"] {
+	/*  drawer title on mobile: night  */
+	background-color: var(--cm-night);
+	background-image: url("stars.svg");
+	background-size: cover;
+	color: #fff;
+}
+.md-nav__item--section > .md-nav__link {
+	font-size: .58rem;
+	font-weight: 500;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--cm-label);
+}
+.md-nav__link {
+	transition: color .2s;
+}
+.md-nav__link--active,
+.md-nav__link--active code {
+	color: var(--md-typeset-a-color);
+	font-weight: 500;
+}
+.md-nav__link:hover,
+.md-nav__link:focus {
+	color: var(--md-accent-fg-color);
+}
+/*  title of the lifted section in the left sidebar (e.g. "Guide")  */
+@media screen and (min-width: 76.25em) {
+	.md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+		font-size: .58rem;
+		font-weight: 500;
+		letter-spacing: .24em;
+		text-transform: uppercase;
+		color: var(--cm-label);
+	}
+}
+/*  table of contents: gold diamond on the current entry  */
+.md-sidebar--secondary .md-nav__link--active {
+	position: relative;
+}
+.md-sidebar--secondary .md-nav__link--active::before {
+	content: "";
+	position: absolute;
+	left: -.7rem;
+	top: .55em;
+	width: .25rem;
+	height: .25rem;
+	background: var(--cm-gold);
+	transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------------ typography */
+
+.md-typeset {
+	font-size: .82rem;
+	line-height: 1.7;
+}
+.md-typeset h1 {
+	font-weight: 200;
+	letter-spacing: -.02em;
+	color: var(--md-default-fg-color);
+	margin-bottom: 1rem;
+}
+.md-typeset h2 {
+	font-weight: 300;
+	letter-spacing: -.01em;
+	padding-top: .8rem;
+	border-top: 1px solid var(--cm-rule);
+	position: relative;
+}
+.md-typeset h2::before {
+	/*  gold diamond on the rule, like the section dividers on ceusmedia.de  */
+	content: "";
+	position: absolute;
+	left: 0;
+	top: -.2rem;
+	width: .35rem;
+	height: .35rem;
+	background: var(--md-default-bg-color);
+	border: 1px solid var(--cm-gold);
+	transform: rotate(45deg);
+}
+.md-typeset h3 {
+	font-weight: 500;
+	letter-spacing: 0;
+}
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+	font-weight: 500;
+}
+.md-typeset a {
+	transition: color .2s;
+}
+.md-typeset a:hover {
+	color: var(--md-accent-fg-color);
+}
+.md-typeset strong {
+	font-weight: 500;
+}
+.md-typeset hr {
+	border-bottom-color: var(--cm-rule);
+}
+
+/*  code  */
+.md-typeset code {
+	border-radius: 2px;
+}
+[data-md-color-scheme="default"] .md-typeset :not(pre) > code {
+	border: 1px solid var(--cm-line);
+}
+.md-typeset pre > code {
+	border-radius: 3px;
+	border-left: 2px solid var(--cm-gold);
+}
+[data-md-color-scheme="slate"] .md-typeset pre > code {
+	--md-code-hl-comment-color: #c9a24a;
+}
+
+/*  tables: night header row with gold inscription  */
+.md-typeset table:not([class]) {
+	font-size: .72rem;
+	border: 1px solid var(--cm-rule);
+	border-radius: 3px;
+	box-shadow: none;
+}
+.md-typeset table:not([class]) th {
+	background: var(--cm-night);
+	color: var(--cm-gold-l);
+	font-weight: 500;
+	font-size: .6rem;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+.md-typeset table:not([class]) td {
+	border-top-color: var(--cm-rule);
+}
+.md-typeset table:not([class]) td:first-child code {
+	white-space: nowrap;
+}
+
+/*  admonitions: sharp corners, hairline instead of shadow  */
+.md-typeset .admonition,
+.md-typeset details {
+	border-radius: 3px;
+	box-shadow: none;
+	border-width: 0 0 0 2px;
+	background: var(--cm-card-bg);
+}
+
+/*  buttons  */
+.md-typeset .md-button {
+	border-radius: 2px;
+	font-weight: 500;
+	font-size: .68rem;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	border: 1px solid var(--cm-gold);
+	color: var(--md-default-fg-color);
+	transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s;
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+	background: rgba(201, 162, 74, .12);
+	border-color: var(--cm-gold);
+	color: var(--md-default-fg-color);
+}
+/*  primary: gold gradient; on hover the light moves along it and the glow grows (as on ceusmedia.de)  */
+.md-typeset .md-button--primary {
+	background: var(--cm-gold-grad) 0 0 / 200% 100%;
+	color: #1d1405;
+	border-color: transparent;
+	box-shadow: 0 0 1.2rem rgba(226, 182, 90, .28);
+	transition: color .2s, border-color .2s, box-shadow .2s, background-position .4s;
+}
+
+/* ------------------------------------------------------------------ start page hero */
+
+.hero {
+	position: relative;
+	overflow: hidden;
+	margin: -1rem 0 2.5rem;
+	padding: 3.2rem 2rem 3.4rem;
+	border-radius: 3px;
+	text-align: center;
+	color: #c9d6df;
+	background-color: var(--cm-night);
+	background-image:
+		radial-gradient(ellipse 50% 70% at 75% 0, rgba(226, 182, 90, .22), transparent 70%),
+		radial-gradient(ellipse 70% 80% at 10% 110%, rgba(0, 65, 99, .6), transparent 70%),
+		url("constellation.svg")  /* per package, see constellations.py */,
+		linear-gradient(180deg, #040a12, var(--cm-night2));
+	background-size: auto, auto, cover, auto;
+	background-position: center, center, right top, center;
+}
+.hero::after {
+	/*  meander band on the lower edge  */
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 12px;
+	background: url("meander.svg") repeat-x 0 0 / 12px 12px;
+	opacity: .45;
+}
+.md-typeset .hero h1 {
+	color: #fff;
+	font-size: 2.6rem;
+	font-weight: 200;
+	letter-spacing: -.02em;
+	margin: 0 0 .6rem;
+}
+@media screen and (max-width: 44.9375em) {
+	/*  narrow screens: the constellation would sit behind the text – stars only  */
+	.hero {
+		background-image:
+			radial-gradient(ellipse 60% 50% at 80% 0, rgba(226, 182, 90, .22), transparent 70%),
+			radial-gradient(ellipse 80% 60% at 10% 110%, rgba(0, 65, 99, .6), transparent 70%),
+			url("stars.svg"),
+			linear-gradient(180deg, #040a12, var(--cm-night2));
+	}
+}
+[data-md-color-scheme="slate"] .hero {
+	box-shadow: 0 0 0 1px rgba(201, 162, 74, .25);
+}
+.md-typeset .hero code {
+	background: rgba(255, 255, 255, .06);
+	border: 1px solid rgba(233, 207, 138, .3);
+	color: var(--cm-gold-l);
+}
+.hero p {
+	font-size: 1rem;
+	color: #b3c4cf;
+	margin: 0 auto 1.6rem;
+	max-width: 36rem;
+}
+.md-typeset .hero .md-button {
+	color: var(--cm-gold-l);
+	border-color: rgba(233, 207, 138, .5);
+	margin: .25rem;
+}
+.md-typeset .hero .md-button:hover {
+	background: rgba(233, 207, 138, .08);
+	border-color: var(--cm-gold-l);
+	color: var(--cm-gold-l);
+}
+
+/*  primary hover – after the hero rules, so the hero's outline-button hover does not apply  */
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus,
+.md-typeset .hero .md-button--primary,
+.md-typeset .hero .md-button--primary:hover,
+.md-typeset .hero .md-button--primary:focus {
+	background: var(--cm-gold-grad) 0 0 / 200% 100%;
+	color: #1d1405;
+	border-color: transparent;
+}
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus,
+.md-typeset .hero .md-button--primary:hover,
+.md-typeset .hero .md-button--primary:focus {
+	background-position: 100% 0;
+	box-shadow: 0 0 1.8rem rgba(226, 182, 90, .45);
+}
+
+/* ------------------------------------------------------------------ cards: stone tablets */
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+	position: relative;
+	border: 1px solid var(--cm-rule);
+	border-radius: 3px;
+	background-color: var(--cm-card-bg);
+	/*  technical corner marks in gold  */
+	background-image:
+		linear-gradient(var(--cm-gold), var(--cm-gold)), linear-gradient(var(--cm-gold), var(--cm-gold)),
+		linear-gradient(var(--cm-gold), var(--cm-gold)), linear-gradient(var(--cm-gold), var(--cm-gold));
+	background-repeat: no-repeat;
+	background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+	background-position: -1px -1px, -1px -1px, calc(100% + 1px) calc(100% + 1px), calc(100% + 1px) calc(100% + 1px);
+	transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.md-typeset .grid.cards > ul > li::before {
+	/*  gold line on top  */
+	content: "";
+	position: absolute;
+	left: 1.2rem;
+	right: 1.2rem;
+	top: -1px;
+	height: 2px;
+	background: var(--cm-gold-grad);
+}
+/*  whole card clickable: last link stretched over the card  */
+.md-typeset .grid.cards > ul > li {
+	cursor: pointer;
+}
+.md-typeset .grid.cards > ul > li > a:last-child::after,
+.md-typeset .grid.cards > ul > li > p:last-child > a:last-child::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.md-typeset .grid.cards > ul > li:hover {
+	transform: translateY(-2px);
+	border-color: var(--cm-gold);
+	box-shadow: 0 .8rem 2rem -1rem rgba(18, 30, 40, .35), 0 0 0 1px var(--cm-gold);
+}
+.md-typeset .grid.cards > ul > li:hover > p:last-child > a:last-child {
+	text-decoration: underline;
+}
+.md-typeset .grid.cards .twemoji,
+.md-typeset .grid.cards .lg {
+	color: var(--cm-gold-d);
+}
+[data-md-color-scheme="slate"] .md-typeset .grid.cards .twemoji {
+	color: var(--cm-gold-l);
+}
+
+/* ------------------------------------------------------------------ API reference */
+
+.md-typeset .api-kind,
+.md-typeset .api-badge {
+	font-weight: 500;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	border-radius: 2px;
+	border: 1px solid rgba(201, 162, 74, .5);
+	background: transparent;
+	color: var(--cm-label);
+}
+.md-typeset .api-kind {
+	font-size: .45em;
+	vertical-align: middle;
+	padding: .25em .7em;
+}
+.md-typeset .api-badge {
+	display: inline-block;
+	font-size: .55rem;
+	line-height: 1.6;
+	padding: 0 .55em;
+	vertical-align: middle;
+}
+.md-typeset .api-badge--static {
+	border-color: rgba(44, 111, 148, .45);
+	color: #2c6f94;
+}
+[data-md-color-scheme="slate"] .md-typeset .api-badge--static {
+	color: var(--cm-sky);
+}
+.md-typeset .api-badge--deprecated {
+	border-color: rgba(185, 28, 28, .4);
+	color: #b91c1c;
+}
+[data-md-color-scheme="slate"] .md-typeset .api-badge--deprecated {
+	color: #fca5a5;
+}
+.md-typeset .api-fqcn {
+	margin: -.6rem 0 1.2rem;
+}
+.md-typeset .api-fqcn code {
+	font-size: .78rem;
+	color: var(--md-default-fg-color--light);
+}
+.md-typeset .api-muted {
+	color: var(--md-default-fg-color--lighter);
+	font-style: italic;
+}
+.md-typeset h3.api-method {
+	margin-top: 2.2em;
+	padding-top: 1.2em;
+	border-top: 1px solid var(--cm-rule);
+	font-family: var(--md-code-font-family);
+	font-size: .9rem;
+	font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ command reference (Hymn) */
+
+.md-typeset .cmd-group {
+	margin: -.8rem 0 1.2rem;
+	font-size: .6rem;
+	font-weight: 500;
+	letter-spacing: .24em;
+	text-transform: uppercase;
+	color: var(--cm-label);
+}
+.md-typeset .cmd-badge {
+	display: inline-block;
+	font-size: .55rem;
+	font-weight: 500;
+	line-height: 1.6;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	padding: 0 .55em;
+	border-radius: 2px;
+	border: 1px solid rgba(201, 162, 74, .5);
+	color: var(--cm-label);
+	vertical-align: middle;
+}
+.md-typeset .cmd-badge--missing {
+	border-color: rgba(185, 28, 28, .4);
+	color: #b91c1c;
+}
+[data-md-color-scheme="slate"] .md-typeset .cmd-badge--missing {
+	color: #fca5a5;
+}
+.md-typeset .cmd-muted {
+	color: var(--md-default-fg-color--lighter);
+	font-style: italic;
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.md-footer {
+	position: relative;
+	background-color: var(--cm-night);
+	background-image: url("stars.svg");
+	background-size: cover;
+	border-top: 1px solid rgba(201, 162, 74, .25);
+}
+.md-footer__link {
+	transition: color .2s;
+}
+.md-footer__link:hover {
+	color: var(--cm-gold-l);
+	opacity: 1;
+}
+.md-footer__direction {
+	font-size: .55rem;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--cm-gold-l);
+	opacity: .8;
+}
+.md-footer-meta {
+	background: rgba(3, 8, 16, .85);
+	font-family: var(--md-code-font-family);
+	font-size: .6rem;
+}
+.md-footer-meta a {
+	transition: color .2s;
+}
+.md-footer-meta a:hover,
+html .md-footer-meta.md-typeset a:hover {
+	color: var(--cm-gold-l);
+}
+.md-social__link {
+	transition: color .2s;
+}
+.md-social__link:hover {
+	color: var(--cm-gold-l);
+}
+
+/*  back to top  */
+.md-top {
+	border-radius: 2px;
+	border: 1px solid rgba(201, 162, 74, .5);
+	box-shadow: none;
+	letter-spacing: .08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}

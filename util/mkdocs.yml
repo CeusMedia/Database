@@ -13,13 +13,11 @@ use_directory_urls: false
 theme:
   name: material
   language: en
+  logo: assets/ceus/logo.svg
   icon:
-    logo: material/database-outline
     repo: fontawesome/brands/github
-  favicon: assets/favicon.svg
-  font:
-    text: Fira Sans
-    code: Fira Code
+  favicon: assets/ceus/favicon.svg
+  font: false  # Roboto and Fira Mono come from cdn.ceusmedia.de via assets/ceus/ceus.css
   palette:
     - media: "(prefers-color-scheme)"
       toggle:
@@ -58,7 +56,7 @@ theme:
     - toc.follow
 
 extra_css:
-  - assets/extra.css
+  - assets/ceus/ceus.css  # Ceus Media theme "Olymp", source: CeusMediaWebsite/mkdocs-theme
 
 plugins:
   - search
@@ -94,6 +92,7 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra:
+  homepage: https://ceusmedia.de/
   generator: false
   social:
     - icon: fontawesome/brands/github

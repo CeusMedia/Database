@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Ceus Media</title>
+  <path d="M6.51 40.55L17 29.5L24 38L34 22.5L56.5 50" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/>
+  <path d="M48.70 13.94A26 26 0 1 0 48.70 50.06" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M34 10.0Q34.7 13.5 38.2 14.2Q34.7 14.899999999999999 34 18.4Q33.3 14.899999999999999 29.8 14.2Q33.3 13.5 34 10.0Z" fill="#e9cf8a"/>
+</svg>
