@@ -3,7 +3,9 @@ use CeusMedia\Database\PDO\DataSourceName;
 use CeusMedia\Database\Utility\MySQL\Export;
 
 $dsn	= DataSourceName::getInstance( 'mysql', 'shop' )
-	->setHost( 'localhost' )->setUsername( 'myUser' )->setPassword( 'myPassword' );
+	->setHost( 'localhost' )
+	->setUsername( 'myUser' )
+	->setPassword( 'myPassword' );
 
 $result	= ( new Export( $dsn ) )->exportToFile( 'backup.sql' );
 echo $result->code;     // exit code of mysqldump

@@ -81,7 +81,7 @@ class Reader extends Abstraction
 			return 0;
 
 		$array	= $result->fetch( PDO::FETCH_NUM );
-		if( FALSE === $array || !is_numeric( $array[0] ?? NULL ) )
+		if( FALSE === $array || !is_array( $array ) || !is_numeric( $array[0] ?? NULL ) )
 			return 0;
 		return (int) $array[0];
 	}
@@ -104,7 +104,7 @@ class Reader extends Abstraction
 			return 0;
 
 		$array	= $result->fetch( PDO::FETCH_ASSOC );
-		if( FALSE === $array || !is_numeric( $array['rows'] ?? NULL ) )
+		if( FALSE === $array || !is_array( $array ) || !is_numeric( $array['rows'] ?? NULL ) )
 			return 0;
 		return (int) $array['rows'];
 	}
@@ -278,7 +278,7 @@ class Reader extends Abstraction
 		$conditions	= 0 !== strlen( $conditions ) ? ' WHERE '.$conditions : '';
 		$orders		= $this->getOrderCondition( $orders );
 		$limits		= $this->getLimitCondition( $limits );
-		$query		= 'SELECT DISTINCT('.reset( $columns ).') FROM '.$this->getTableName().$conditions.$orders.$limits;
+		$query		= 'SELECT DISTINCT('.array_first( $columns ).') FROM '.$this->getTableName().$conditions.$orders.$limits;
 		$list		= [];
 		$resultSet	= $this->dbc->query( $query );
 		//  this bypasses applyFetchModeOnResultSet(), so JSON/DateTime columns need decoding here, too
@@ -311,7 +311,7 @@ class Reader extends Abstraction
 		$statement->execute();
 		$result		= $statement->fetch( PDO::FETCH_NUM );
 		//  count may be delivered as string, depending on driver and emulated prepares
-		return FALSE !== $result && is_numeric( $result[0] ?? NULL ) && 0 < (int) $result[0];
+		return FALSE !== $result && is_array( $result ) && is_numeric( $result[0] ?? NULL ) && 0 < (int) $result[0];
 	}
 
 	/**
@@ -610,12 +610,12 @@ class Reader extends Abstraction
 				$e->getMessage()
 			] ), 0, $e );
 		}
-		foreach( $fetched as $entity ){
+		foreach( $fetched as $fetchedEntity ){
 			//  objects are mutated in place, no reassignment needed
-			$this->decodeJsonColumns( $entity );
-			$this->decodeDateTimeColumns( $entity );
-			if( method_exists( $entity, 'onFetch' ) )
-				$entity->onFetch( $this, $entity );
+			$this->decodeJsonColumns( $fetchedEntity );
+			$this->decodeDateTimeColumns( $fetchedEntity );
+			if( method_exists( $fetchedEntity, 'onFetch' ) )
+				$fetchedEntity->onFetch( $this, $fetchedEntity );
 		}
 		return $fetched;
 	}

@@ -1,5 +1,6 @@
 <?php
 /** @noinspection PhpMultipleClassDeclarationsInspection */
+declare(strict_types=1);
 
 $pathLib	= dirname( __DIR__, 2 ).'/';
 require_once $pathLib.'vendor/autoload.php';

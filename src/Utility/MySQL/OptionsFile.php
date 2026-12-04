@@ -62,11 +62,11 @@ class OptionsFile
 		}
 		$lines		= ['[client]'];
 		$optionList	= [
-			'host'		=> $this->dsn->getHost(),
-			'port'		=> $this->dsn->getPort(),
-//			'database'	=> $this->dsn->getDatabase(),
-			'user'		=> $this->dsn->getUsername(),
-			'password'	=> $this->dsn->getPassword(),
+			'host'		=> $this->dsn->host,
+			'port'		=> $this->dsn->port,
+			//	'database'	=> $this->dsn->database,
+			'user'		=> $this->dsn->username,
+			'password'	=> $this->dsn->password,
 		];
 		foreach( $optionList as $key => $value )
 			$lines[]	= $key.'='.$value;

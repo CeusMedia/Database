@@ -303,7 +303,7 @@ class Writer extends Abstraction
 		$result	= $this->dbc->query( $query );
 		if( FALSE !== $result ){
 			$array	= $result->fetch( PDO::FETCH_NUM );
-			if( FALSE !== $array && is_numeric( $array[0] ?? NULL ) )
+			if( FALSE !== $array && is_array( $array ) && is_numeric( $array[0] ?? NULL ) )
 				return 0 < (int) $array[0];
 
 		}

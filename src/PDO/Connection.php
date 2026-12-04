@@ -1,5 +1,6 @@
 <?php /** @noinspection PhpMultipleClassDeclarationsInspection */
 /** @noinspection PhpUnused */
+declare(strict_types=1);
 
 /**
  *	Enhanced PDO Connection.
@@ -106,8 +107,8 @@ class Connection extends PDO
 	public function __construct( string|DataSourceName $dsn, ?string $username = NULL, ?string $password = NULL, array $driverOptions = [] )
 	{
 		if( $dsn instanceof DataSourceName ){
-			$username	??= $dsn->getUsername();
-			$password	??= $dsn->getPassword();
+			$username	??= $dsn->username;
+			$password	??= $dsn->password;
 			$dsn		= $dsn->render();
 		}
 		//  extend given options by default options
@@ -319,8 +320,8 @@ class Connection extends PDO
 			$note	= self::$errorTemplate;
 			$note	= str_replace( "{time}", (string) time(), $note );
 			$note	= str_replace( "{sqlError}", $sqlError, $note );
-			$note	= str_replace( "{sqlCode}", $sqlCode, $note );
-			$note	= str_replace( "{pdoCode}", $pdoCode, $note );
+			$note	= str_replace( "{sqlCode}", (string) $sqlCode, $note );
+			$note	= str_replace( "{pdoCode}", (string) $pdoCode, $note );
 			$note	= str_replace( "{message}", $message, $note );
 			$note	= str_replace( "{statement}", $statement, $note );
 
@@ -354,7 +355,7 @@ class Connection extends PDO
 	 *	@param		?array		$options		Map of additional driver options
 	 *	@return		PDOStatement
 	 */
-	public function prepare( string $query, array $options = NULL ): PDOStatement
+	public function prepare( string $query, ?array $options = NULL ): PDOStatement
 	{
 		$this->numberStatements++;
 		$this->logStatement( $query );

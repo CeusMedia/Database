@@ -1,4 +1,5 @@
 <?php /** @noinspection PhpUnused */
+declare(strict_types=1);
 
 /**
  *	Builder for Data Source Name Strings.
@@ -42,26 +43,42 @@ use RuntimeException;
  */
 class DataSourceName
 {
-	/**	@var		string			$driver			Database Driver */
-	protected string $driver;
+	/**	Database driver */
+	public private(set) string $driver;
 
-	/**	@var		string|NULL		$database		Database Name */
-	protected ?string $database		= NULL;
+	/**	Database name */
+	public ?string $database = NULL {
+		set( ?string $database ) {
+			$this->database	= NULL !== $database ? $this->rejectNullByte( $database, 'database' ) : NULL;
+		}
+	}
 
-	/**	@var		string|NULL		$username		Database Username */
-	protected ?string $username		= NULL;
+	/**	Database username */
+	public ?string $username = NULL {
+		set( ?string $username ) {
+			$this->username	= NULL !== $username ? $this->rejectNullByte( $username, 'username' ) : NULL;
+		}
+	}
 
-	/**	@var		string|NULL		$password		Database Password */
-	protected ?string $password		= NULL;
+	/**	Database password */
+	public ?string $password = NULL {
+		set( ?string $password ) {
+			$this->password	= NULL !== $password ? $this->rejectNullByte( $password, 'password' ) : NULL;
+		}
+	}
 
-	/**	@var		string|NULL		$host			Host Name or URI*/
-	protected ?string $host			= NULL;
+	/**	Host name or URI */
+	public ?string $host = NULL {
+		set( ?string $host ) {
+			$this->host	= NULL !== $host ? $this->rejectNullByte( $host, 'host' ) : NULL;
+		}
+	}
 
-	/**	@var		int|NULL		$port			Host Port */
-	protected ?int $port			= NULL;
+	/**	Host port */
+	public ?int $port = NULL;
 
-	/**	@var		array			$drivers		List of possible PDO drivers */
-	protected array $drivers		= [
+	/**	List of possible PDO drivers */
+	private const array DRIVERS = [
 		'cubrid',
 		'dblib',
 		'firebird',
@@ -82,11 +99,11 @@ class DataSourceName
 	 *	@param		?string		$database		Database Name
 	 *	@return		void
 	 */
-	public function __construct( string $driver, string $database = NULL )
+	public function __construct( string $driver, ?string $database = NULL )
 	{
 		$this->driver	= $this->checkDriverSupport( $driver );
 		if( $database !== NULL && strlen( trim( $database ) ) > 0 )
-			$this->setDatabase( $database );
+			$this->database	= $database;
 	}
 
 	/**
@@ -110,7 +127,7 @@ class DataSourceName
 	protected function checkDriverSupport( string $driver ): string
 	{
 		$driver	= strtolower( $driver );
-		if( !in_array( $driver, $this->drivers, TRUE ) )
+		if( !in_array( $driver, self::DRIVERS, TRUE ) )
 			throw new RuntimeException( 'PDO driver "'.$driver.'" is not supported' );
 		if( !in_array( $driver, PDO::getAvailableDrivers(), TRUE ) )
 			throw new RuntimeException( 'PDO driver "'.$driver.'" is not loaded' );
@@ -120,7 +137,7 @@ class DataSourceName
 	/**
 	 *	Returns set PDO driver.
 	 *	@access		public
-	 *	@return		string		Database Driver (cubrid,dblib|firebird|informix|mysql|mssql|oci|odbc|pgsql|sqlite|sybase)
+	 *	@return		string		Database Driver
 	 */
 	public function getDriver(): string
 	{
@@ -189,6 +206,7 @@ class DataSourceName
 	 *  Returns rendered DSN string for set driver.
 	 *  @return		string
 	 */
+	#[\NoDiscard]
 	public function render(): string
 	{
 		$prefix	= $this->driver.':';
@@ -216,17 +234,18 @@ class DataSourceName
 	 *	@return		string
 	 *  @throws		Exception
 	 */
+	#[\NoDiscard]
 	public static function renderStatic( string $driver, string $database, ?string $host = NULL, ?int $port = NULL, ?string $username = NULL, ?string $password = NULL ): string
 	{
 		$dsn	= new self( $driver, $database );
 		if( NULL !== $host )
-			$dsn->setHost( $host );
+			$dsn->host	= $host;
 		if( NULL !== $port )
-			$dsn->setPort( $port );
+			$dsn->port	= $port;
 		if( NULL !== $username )
-			$dsn->setUsername( $username );
+			$dsn->username	= $username;
 		if( NULL !== $password )
-			$dsn->setPassword( $password );
+			$dsn->password	= $password;
 		return $dsn->render();
 	}
 
@@ -239,7 +258,7 @@ class DataSourceName
 	 */
 	public function setDatabase( string $database ): self
 	{
-		$this->database	= $this->rejectNullByte( $database, 'database' );
+		$this->database	= $database;
 		return $this;
 	}
 
@@ -252,7 +271,7 @@ class DataSourceName
 	 */
 	public function setHost( string $host ): self
 	{
-		$this->host	= $this->rejectNullByte( $host, 'host' );
+		$this->host	= $host;
 		return $this;
 	}
 
@@ -265,7 +284,7 @@ class DataSourceName
 	 */
 	public function setPassword( string $password ): self
 	{
-		$this->password	= $this->rejectNullByte( $password, 'password' );
+		$this->password	= $password;
 		return $this;
 	}
 
@@ -290,7 +309,7 @@ class DataSourceName
 	 */
 	public function setUsername( string $username ): self
 	{
-		$this->username	= $this->rejectNullByte( $username, 'username' );
+		$this->username	= $username;
 		return $this;
 	}
 
@@ -397,7 +416,7 @@ class DataSourceName
 	{
 		if( $this->database !== NULL )
 			return $this->database;
-		throw new RuntimeException( 'No sqlite file set (using $database parameter or ::setDatabase)' );
+		throw new RuntimeException( 'No sqlite file set (using the $database parameter or ->database property)' );
 	}
 
 	/**

@@ -96,11 +96,11 @@ SQL;
 		parent::setUp();
 		if( !extension_loaded( 'pdo_mysql' ) )
 			self::markTestSkipped( 'PDO driver for MySQL not supported' );
-		$this->dataSourceName	= DataSourceName::getInstance( 'mysql', $this->database )
-			->setHost( $this->host )
-			->setPort( (int) $this->port )
-			->setUsername( $this->username )
-			->setPassword( $this->password );
+		$this->dataSourceName	= DataSourceName::getInstance( 'mysql', $this->database );
+		$this->dataSourceName->host		= $this->host;
+		$this->dataSourceName->port		= (int) $this->port;
+		$this->dataSourceName->username	= $this->username;
+		$this->dataSourceName->password	= $this->password;
 		$this->fileName	= sys_get_temp_dir().'/ceusmedia-database-test-'.getmypid().'.sql';
 	}
 

@@ -81,7 +81,7 @@ abstract class Abstraction
 	 *	@param		int|string|NULL	$focus			Focused primary key on start up
 	 *	@return		void
 	 */
-	public function __construct( Connection|PDO $dbc, string $tableName, array $columns, string $primaryKey, int|string $focus = NULL )
+	public function __construct( Connection|PDO $dbc, string $tableName, array $columns, string $primaryKey, int|string|null $focus = NULL )
 	{
 		$this->setDbConnection( $dbc );
 		$this->setTableName( $tableName );

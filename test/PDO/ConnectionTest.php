@@ -1,6 +1,7 @@
 <?php /** @noinspection ALL */
 /** @noinspection SqlResolve */
 /** @noinspection SqlNoDataSourceInspection */
+declare(strict_types=1);
 
 /**
  *	TestUnit of DB_PDO_Connection.
@@ -100,7 +101,6 @@ class ConnectionTest extends TestCase
 	public function testPrepare()
 	{
 		$statement	= $this->connection->prepare( "SELECT * FROM transactions" );
-		self::assertIsObject( $statement );
 		self::assertInstanceOf( 'PDOStatement', $statement );
 		self::assertFileDoesNotExist( $this->queryLog );
 		self::assertEquals( 1, $this->connection->numberStatements );
@@ -253,16 +253,17 @@ class ConnectionTest extends TestCase
 	public function testTransactionRollsBackAndRethrows(): void
 	{
 		$exception	= new \DomainException( 'failed in callback' );
+		$caughtException	= NULL;
 		try{
 			$this->connection->transaction( function( Connection $dbc ) use ( $exception ){
 				$dbc->exec( "INSERT INTO transactions (topic,label) VALUES ('callback','rolled back')" );
 				throw $exception;
 			} );
-			self::fail( 'Expected exception of callback' );
 		}
 		catch( \DomainException $e ){
-			self::assertSame( $exception, $e, 'same exception is rethrown' );
+			$caughtException	= $e;
 		}
+		self::assertSame( $exception, $caughtException, 'same exception is rethrown' );
 		self::assertSame( 0, $this->connection->getOpenTransactions() );
 		self::assertFalse( $this->connection->inTransaction() );
 		self::assertSame( 1, $this->countTransactions() );
@@ -270,6 +271,7 @@ class ConnectionTest extends TestCase
 
 	public function testTransactionNestedWithFailingInnerCallback(): void
 	{
+		$caughtMessage	= NULL;
 		try{
 			$this->connection->transaction( function( Connection $dbc ){
 				$dbc->exec( "INSERT INTO transactions (topic,label) VALUES ('outer','rolled back')" );
@@ -277,11 +279,11 @@ class ConnectionTest extends TestCase
 					throw new \DomainException( 'inner failed' );
 				} );
 			} );
-			self::fail( 'Expected exception of inner callback' );
 		}
 		catch( \DomainException $e ){
-			self::assertSame( 'inner failed', $e->getMessage() );
+			$caughtMessage	= $e->getMessage();
 		}
+		self::assertSame( 'inner failed', $caughtMessage );
 		self::assertSame( 0, $this->connection->getOpenTransactions() );
 		self::assertSame( 1, $this->countTransactions(), 'outer transaction rolled back' );
 	}
@@ -466,23 +468,27 @@ class ConnectionTest extends TestCase
 
 	public function testConstructWithDataSourceNameObject(): void
 	{
-		$dsn	= DataSourceName::getInstance( 'mysql', $this->database )
-			->setHost( $this->host )
-			->setUsername( $this->username )
-			->setPassword( $this->password );
+		$dsn	= DataSourceName::getInstance( 'mysql', $this->database );
+		$dsn->host		= $this->host;
+		$dsn->username	= $this->username;
+		$dsn->password	= $this->password;
 		$connection	= new Connection( $dsn );
 		self::assertSame( 'mysql', $connection->getDriver() );
-		self::assertSame( $this->database, $connection->query( 'SELECT DATABASE()' )->fetchColumn() );
+		$result	= $connection->query( 'SELECT DATABASE()' );
+		self::assertInstanceOf( PDOStatement::class, $result );
+		self::assertSame( $this->database, $result->fetchColumn() );
 	}
 
 	public function testConstructWithDataSourceNameObjectPrefersGivenCredentials(): void
 	{
-		$dsn	= DataSourceName::getInstance( 'mysql', $this->database )
-			->setHost( $this->host )
-			->setUsername( 'invalid-user-'.uniqid() )
-			->setPassword( 'invalid' );
+		$dsn	= DataSourceName::getInstance( 'mysql', $this->database );
+		$dsn->host		= $this->host;
+		$dsn->username	= 'invalid-user-'.uniqid();
+		$dsn->password	= 'invalid';
 		$connection	= new Connection( $dsn, $this->username, $this->password );
-		self::assertSame( $this->database, $connection->query( 'SELECT DATABASE()' )->fetchColumn() );
+		$result	= $connection->query( 'SELECT DATABASE()' );
+		self::assertInstanceOf( PDOStatement::class, $result );
+		self::assertSame( $this->database, $result->fetchColumn() );
 	}
 
 	public function testLastQueryIsSetByPrepareAndExec(): void

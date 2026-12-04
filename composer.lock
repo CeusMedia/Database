@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "18b233062f70dac4e6abceb953c0a1fc",
+    "content-hash": "71a7f003de8b8b089cb4619026cabe10",
     "packages": [
         {
             "name": "ceus-media/cache",
@@ -73,16 +73,16 @@
         },
         {
             "name": "ceus-media/common",
-            "version": "1.1.0",
+            "version": "1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CeusMedia/Common.git",
-                "reference": "4e06985acfc8dbec4657dbc02cea5665cd9aa0fb"
+                "reference": "677d1cd3dcb0483ca056ee1748a14e38038af159"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CeusMedia/Common/zipball/4e06985acfc8dbec4657dbc02cea5665cd9aa0fb",
-                "reference": "4e06985acfc8dbec4657dbc02cea5665cd9aa0fb",
+                "url": "https://api.github.com/repos/CeusMedia/Common/zipball/677d1cd3dcb0483ca056ee1748a14e38038af159",
+                "reference": "677d1cd3dcb0483ca056ee1748a14e38038af159",
                 "shasum": ""
             },
             "require": {
@@ -113,8 +113,27 @@
                 "php-parallel-lint/php-parallel-lint": "1.*",
                 "phpstan/phpstan": "2.*",
                 "phpstan/phpstan-strict-rules": "2.*",
-                "phpunit/phpunit": ">=10",
+                "phpunit/phpunit": "^10.5",
                 "rector/rector": "*"
+            },
+            "suggest": {
+                "ext-bz2": "for FS\\File\\Arc\\Bzip",
+                "ext-curl": "for Net\\CURL, Net\\HTTP\\Reader, Net\\HTTP\\CrossDomainProxy and CLI\\Downloader",
+                "ext-dom": "for XML\\DOM, XML\\XSL and XML\\Namespaces",
+                "ext-exif": "for UI\\Image\\Exif",
+                "ext-fileinfo": "for detecting MIME types in FS\\File",
+                "ext-ftp": "for Net\\FTP",
+                "ext-gd": "for UI\\Image (processing, thumbnails, watermarks)",
+                "ext-iconv": "for Alg\\Text\\EncodingConverter, ADT\\String_ and XML\\DOM\\Formater",
+                "ext-imagick": "for FS\\File\\PdfToImage",
+                "ext-pcntl": "for CLI\\Fork",
+                "ext-posix": "for CLI\\Fork and file owner information in FS\\File",
+                "ext-simplexml": "for XML\\Element, XML\\RSS\\SimpleParser and XML\\Namespaces",
+                "ext-sockets": "for CLI\\Fork\\Server",
+                "ext-xml": "for XML\\Parser and XML\\Validator",
+                "ext-xsl": "for XML\\XSL\\Transformator",
+                "ext-zip": "for FS\\File\\Arc\\Zip",
+                "ext-zlib": "for FS\\File\\Arc\\Gzip and HTTP response compression"
             },
             "type": "library",
             "autoload": {
@@ -142,9 +161,9 @@
                 "email": "office@ceusmedia.de",
                 "issues": "https://github.com/CeusMedia/Common/issues",
                 "jabber": "cwuerker@ceusmedia.de",
-                "source": "https://github.com/CeusMedia/Common/tree/1.1.0"
+                "source": "https://github.com/CeusMedia/Common/tree/1.1.1"
             },
-            "time": "2026-11-02T03:30:34+00:00"
+            "time": "2026-11-12T15:15:32+00:00"
         },
         {
             "name": "psr/cache",
@@ -3211,19 +3230,19 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "ceus-media/common": 20,
         "ceus-media/cache": 20,
+        "ceus-media/common": 20,
         "ceus-media/doc-creator": 20,
         "php-parallel-lint/php-parallel-lint": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.3",
+        "php": "^8.5",
         "ext-pdo": "*"
     },
     "platform-dev": {
         "ext-mysqli": "*"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

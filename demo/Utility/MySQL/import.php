@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 require_once dirname( __DIR__, 3 ).'/vendor/autoload.php';
 
 use CeusMedia\Database\PDO\DataSourceName as PdoDataSourceName;
@@ -19,11 +20,10 @@ function loadDsn(): PdoDataSourceName
 		die( 'Missing database config file "config.ini".' );
 	$dba	= (object) parse_ini_file( 'config.ini' );
 
-	$dsn	= new PdoDataSourceName( 'mysql' );
-	$dsn->setHost( $dba->host );
-	$dsn->setPort( $dba->port );
-	$dsn->setDatabase( $dba->database );
-	$dsn->setUsername( $dba->username );
-	$dsn->setPassword( $dba->password );
-	return $dsn;
+	return ( new PdoDataSourceName( 'mysql' ) )
+		->setHost( $dba->host )
+		->setPort( (int) $dba->port )
+		->setDatabase( $dba->database )
+		->setUsername( $dba->username )
+		->setPassword( $dba->password );
 }

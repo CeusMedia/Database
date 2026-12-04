@@ -106,7 +106,7 @@ abstract class TestCase extends BaseTestCase
 
 		$this->connection	= new PdoConnection( $this->dsn, $this->username, $this->password, $this->options );
 		$this->connection->setAttribute( PDO::ATTR_CASE, PDO::CASE_NATURAL );
-		$this->connection->setAttribute( PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, TRUE );
+		$this->connection->setAttribute( \Pdo\Mysql::ATTR_USE_BUFFERED_QUERY, TRUE );
 		$this->connection->setErrorLogFile( $this->errorLog );
 		$this->connection->setStatementLogFile( $this->queryLog );
 	}

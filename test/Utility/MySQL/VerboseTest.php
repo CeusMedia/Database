@@ -79,7 +79,11 @@ class VerboseTest extends TestCase
 			use CeusMedia\Database\PDO\DataSourceName;
 			use CeusMedia\Database\Utility\MySQL\Export;
 			use CeusMedia\Database\Utility\MySQL\Import;
-			$dsn	= DataSourceName::getInstance( "mysql", %s )->setHost( %s )->setPort( %d )->setUsername( %s )->setPassword( %s );
+			$dsn	= DataSourceName::getInstance( "mysql", %s );
+			$dsn->host		= %s;
+			$dsn->port		= %d;
+			$dsn->username	= %s;
+			$dsn->password	= %s;
 			$file	= %s;
 			%s', [
 			var_export( dirname( __DIR__, 3 ).'/vendor/autoload.php', TRUE ),

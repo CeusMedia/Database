@@ -1,4 +1,5 @@
 <?php /** @noinspection ALL */
+declare(strict_types=1);
 
 /**
  *	TestUnit of PDO Data Source Name builder.
@@ -31,13 +32,13 @@ class DataSourceNameTest extends BaseTestCase
 	public function testConstructWithSupportedAndLoadedDriver(): void
 	{
 		$dsn	= new DataSourceName( 'mysql', 'mydb' );
-		self::assertEquals( 'mysql', $dsn->getDriver() );
+		self::assertEquals( 'mysql', $dsn->driver );
 	}
 
 	public function testConstructLowercasesDriverName(): void
 	{
 		$dsn	= new DataSourceName( 'MySQL' );
-		self::assertEquals( 'mysql', $dsn->getDriver() );
+		self::assertEquals( 'mysql', $dsn->driver );
 	}
 
 	public function testConstructWithoutDatabaseDoesNotSetIt(): void
@@ -56,9 +57,12 @@ class DataSourceNameTest extends BaseTestCase
 	public function testConstructThrowsExceptionOnNotLoadedDriver(): void
 	{
 		//	pick a supported (whitelisted) driver, which is not loaded in this PHP build
-		$property	= new \ReflectionProperty( DataSourceName::class, 'drivers' );
+		$reflection	= new ReflectionClass( DataSourceName::class );
+		$constant	= $reflection->getReflectionConstant( 'DRIVERS' );
+		if( FALSE === $constant )
+			throw new \LogicException( 'Supported PDO drivers constant is missing' );
 		/** @var string[] $supported */
-		$supported	= $property->getDefaultValue();
+		$supported	= $constant->getValue();
 		$notLoaded	= array_values( array_diff( $supported, PDO::getAvailableDrivers() ) );
 		if( [] === $notLoaded )
 			self::markTestSkipped( 'All supported PDO drivers are loaded' );
@@ -72,13 +76,32 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= DataSourceName::getInstance( 'mysql', 'mydb' );
 		self::assertInstanceOf( DataSourceName::class, $dsn );
-		self::assertEquals( 'mysql', $dsn->getDriver() );
+		self::assertEquals( 'mysql', $dsn->driver );
+	}
+
+	public function testGettersAndFluentSetters(): void
+	{
+		$dsn	= new DataSourceName( 'mysql', 'mydb' );
+		$result	= $dsn
+			->setDatabase( 'otherdb' )
+			->setHost( 'localhost' )
+			->setPort( 3306 )
+			->setUsername( 'user' )
+			->setPassword( 'secret' );
+
+		self::assertSame( $dsn, $result );
+		self::assertSame( 'mysql', $dsn->getDriver() );
+		self::assertSame( 'otherdb', $dsn->getDatabase() );
+		self::assertSame( 'localhost', $dsn->getHost() );
+		self::assertSame( 3306, $dsn->getPort() );
+		self::assertSame( 'user', $dsn->getUsername() );
+		self::assertSame( 'secret', $dsn->getPassword() );
 	}
 
 	public function testToString(): void
 	{
 		$dsn	= new DataSourceName( 'mysql', 'mydb' );
-		$dsn->setHost( 'localhost' );
+		$dsn->host = 'localhost';
 		self::assertEquals( (string) $dsn, $dsn->render() );
 	}
 
@@ -91,14 +114,16 @@ class DataSourceNameTest extends BaseTestCase
 	public function testRenderForDefaultDriver(): void
 	{
 		$dsn	= new DataSourceName( 'mysql', 'mydb' );
-		$dsn->setHost( 'localhost' )->setPort( 3306 );
+		$dsn->host = 'localhost';
+		$dsn->port = 3306;
 		self::assertEquals( 'mysql:host=localhost; port=3306; dbname=mydb', $dsn->render() );
 	}
 
 	public function testRenderForDefaultDriverOmitsZeroPort(): void
 	{
 		$dsn	= new DataSourceName( 'mysql', 'mydb' );
-		$dsn->setHost( 'localhost' )->setPort( 0 );
+		$dsn->host = 'localhost';
+		$dsn->port = 0;
 		self::assertEquals( 'mysql:host=localhost; dbname=mydb', $dsn->render() );
 	}
 
@@ -107,14 +132,14 @@ class DataSourceNameTest extends BaseTestCase
 		$dsn	= $this->createDsn( 'mysql', ['host' => 'local;host', 'database' => 'mydb'] );
 		$this->expectException( RuntimeException::class );
 		$this->expectExceptionMessage( 'DSN value "local;host" must not contain ";" or "="' );
-		$dsn->render();
+		self::assertSame( '', $dsn->render() );
 	}
 
 	public function testRenderForDefaultDriverThrowsExceptionOnEqualsInValue(): void
 	{
 		$dsn	= $this->createDsn( 'mysql', ['host' => 'local=host', 'database' => 'mydb'] );
 		$this->expectException( RuntimeException::class );
-		$dsn->render();
+		self::assertSame( '', $dsn->render() );
 	}
 
 	public function testRenderForPgsql(): void
@@ -187,8 +212,8 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= $this->createDsn( 'sqlite' );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'No sqlite file set (using $database parameter or ::setDatabase)' );
-		$dsn->render();
+		$this->expectExceptionMessage( 'No sqlite file set (using the $database parameter or ->database property)' );
+		self::assertSame( '', $dsn->render() );
 	}
 
 	/**
@@ -218,7 +243,7 @@ class DataSourceNameTest extends BaseTestCase
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
 		$this->expectExceptionMessage( 'DSN value "database" must not contain a NUL byte' );
-		$dsn->setDatabase( "bad\0name" );
+		$dsn->database = "bad\0name";
 	}
 
 	public function testSetHostThrowsExceptionOnNulByte(): void
@@ -226,7 +251,7 @@ class DataSourceNameTest extends BaseTestCase
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
 		$this->expectExceptionMessage( 'DSN value "host" must not contain a NUL byte' );
-		$dsn->setHost( "bad\0host" );
+		$dsn->host = "bad\0host";
 	}
 
 	public function testSetUsernameThrowsExceptionOnNulByte(): void
@@ -234,7 +259,7 @@ class DataSourceNameTest extends BaseTestCase
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
 		$this->expectExceptionMessage( 'DSN value "username" must not contain a NUL byte' );
-		$dsn->setUsername( "bad\0user" );
+		$dsn->username = "bad\0user";
 	}
 
 	public function testSetPasswordThrowsExceptionOnNulByte(): void
@@ -242,7 +267,7 @@ class DataSourceNameTest extends BaseTestCase
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
 		$this->expectExceptionMessage( 'DSN value "password" must not contain a NUL byte' );
-		$dsn->setPassword( "bad\0pass" );
+		$dsn->password = "bad\0pass";
 	}
 
 	//  --  PROTECTED  --  //
@@ -268,19 +293,32 @@ class DataSourceNameTest extends BaseTestCase
 		return $dsn;
 	}
 
-	public function testGetters(): void
+	public function testProperties(): void
 	{
 		$dsn	= new DataSourceName( 'mysql', 'mydb' );
-		self::assertSame( 'mydb', $dsn->getDatabase() );
-		self::assertNull( $dsn->getHost() );
-		self::assertNull( $dsn->getPort() );
-		self::assertNull( $dsn->getUsername() );
-		self::assertNull( $dsn->getPassword() );
+		self::assertSame( 'mysql', $dsn->driver );
+		self::assertSame( 'mydb', $dsn->database );
+		self::assertNull( $dsn->host );
+		self::assertNull( $dsn->port );
+		self::assertNull( $dsn->username );
+		self::assertNull( $dsn->password );
 
-		$dsn->setHost( 'localhost' )->setPort( 3307 )->setUsername( 'user' )->setPassword( 'secret' );
-		self::assertSame( 'localhost', $dsn->getHost() );
-		self::assertSame( 3307, $dsn->getPort() );
-		self::assertSame( 'user', $dsn->getUsername() );
-		self::assertSame( 'secret', $dsn->getPassword() );
+		$dsn->host		= 'localhost';
+		$dsn->port		= 3307;
+		$dsn->username	= 'user';
+		$dsn->password	= 'secret';
+		self::assertSame( 'localhost', $dsn->host );
+		self::assertSame( 3307, $dsn->port );
+		self::assertSame( 'user', $dsn->username );
+		self::assertSame( 'secret', $dsn->password );
+
+		$dsn->database = NULL;
+		self::assertNull( $dsn->database );
+	}
+
+	public function testDriverIsReadOnly(): void
+	{
+		$property	= new \ReflectionProperty( DataSourceName::class, 'driver' );
+		self::assertTrue( $property->isPrivateSet() );
 	}
 }

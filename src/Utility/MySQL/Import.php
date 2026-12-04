@@ -74,11 +74,11 @@ class Import
 
 	protected static function validateDsn( PdoDataSourceName $dsn ): void
 	{
-		if( NULL === $dsn->getDatabase() )
+		if( NULL === $dsn->database )
 			throw new DataMissingException( 'No database set' );
-		if( NULL === $dsn->getUsername() )
+		if( NULL === $dsn->username )
 			throw new DataMissingException( 'No username set' );
-		if( NULL === $dsn->getPassword() )
+		if( NULL === $dsn->password )
 			throw new DataMissingException( 'No password set' );
 	}
 
@@ -102,25 +102,25 @@ class Import
 //					'--replace',																	//  replace if already existing
 				] ),
 				/** @phpstan-ignore-next-line */
-				escapeshellarg( $this->dsn->getDatabase() ),										//  configured database name as escaped shell arg
+				escapeshellarg( $this->dsn->database ),										//  configured database name as escaped shell arg
 				escapeshellarg( $fileName ),
 			] );
 		}
 		else {
 			$line		= vsprintf( '%s %s < %s', [
 				join( ' ', [
-					'--host='.escapeshellarg( $this->dsn->getHost() ?? 'localhost' ),			//  configured host as escaped shell arg
-					'--port='.escapeshellarg( (string) ($this->dsn->getPort() ?? 3306 ) ),			//  configured port as escaped shell arg
+					'--host='.escapeshellarg( $this->dsn->host ?? 'localhost' ),			//  configured host as escaped shell arg
+					'--port='.escapeshellarg( (string) ($this->dsn->port ?? 3306 ) ),			//  configured port as escaped shell arg
 					/** @phpstan-ignore-next-line */
-					'--user='.escapeshellarg( $this->dsn->getUsername() ),							//  configured username as escaped shell arg
+					'--user='.escapeshellarg( $this->dsn->username ),							//  configured username as escaped shell arg
 					/** @phpstan-ignore-next-line */
-					'--password='.escapeshellarg( $this->dsn->getPassword() ),						//  configured password as escaped shell arg
+					'--password='.escapeshellarg( $this->dsn->password ),						//  configured password as escaped shell arg
 					'--force',																		//  continue if error occurred
 //					'--use-threads='.( max( 1, $cores - 1 ) ),										//  how many threads to use (number of cores - 1)
 //					'--replace',																	//  replace if already existing
 				] ),
 				/** @phpstan-ignore-next-line */
-				escapeshellarg( $this->dsn->getDatabase() ),										//  configured database name as escaped shell arg
+				escapeshellarg( $this->dsn->database ),										//  configured database name as escaped shell arg
 				escapeshellarg( $fileName ),														//  temp file name as escaped shell arg
 			] );
 		}

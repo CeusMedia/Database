@@ -85,12 +85,16 @@ $dbc	= $pool->get( 'reporting' );  // a specific connection by name
 `DataSourceName` supports more than MySQL - `pgsql`, `sqlite`, `firebird`, `informix` and `oci` are built in, each rendering the DSN format that driver expects:
 
 ```php
-$dsn	= new \CeusMedia\Database\PDO\DataSourceName( 'pgsql', 'myDatabase' );
-$dsn->setHost( 'myHost' )->setPort( 5432 )->setUsername( 'myUser' )->setPassword( 'myPassword' );
+$dsn	= new \CeusMedia\Database\PDO\DataSourceName( 'pgsql' )
+	->setDatabase( 'myDatabase' )
+	->setHost( 'myHost' )
+	->setPort( 5432 )
+	->setUsername( 'myUser' )
+	->setPassword( 'myPassword' );
 $dbc	= new \CeusMedia\Database\PDO\Connection( $dsn );
 ```
-Username and password are taken from the DSN object, if not given as arguments.
-or in one call:
+Username and password are taken from the DSN object, if not given as arguments. Alternatively, render a
+DSN in one call:
 ```php
 $dsnString	= \CeusMedia\Database\PDO\DataSourceName::renderStatic(
 	'pgsql', 'myDatabase', 'myHost', 5432, 'myUser', 'myPassword'

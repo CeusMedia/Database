@@ -35,7 +35,9 @@ table classes, entities, caching and a compact condition syntax – and a **quer
     	protected array $indices		= ['customerId', 'status'];
     }
 
-    $dsn	= DataSourceName::getInstance( 'mysql', 'shop' )->setUsername( 'user' )->setPassword( 'password' );
+    $dsn	= DataSourceName::getInstance( 'mysql', 'shop' )
+        ->setUsername( 'user' )
+        ->setPassword( 'password' );
     $dbc	= new Connection( $dsn );
     $orders	= new OrderTable( $dbc );
 

@@ -8,10 +8,13 @@ Four steps from an existing database table to reading and writing it.
 use CeusMedia\Database\PDO\Connection;
 use CeusMedia\Database\PDO\DataSourceName;
 
-$dsn	= DataSourceName::getInstance( 'mysql', 'shop' )
+$dsn	= DataSourceName::getInstance( 'mysql' )
+	->setDatabase( 'shop' )
 	->setHost( 'localhost' )
-	->setPort( 3306 );
-$dbc	= new Connection( $dsn, 'myUser', 'myPassword' );
+	->setPort( 3306 )
+	->setUsername( 'myUser' )
+	->setPassword( 'myPassword' );
+$dbc	= new Connection( $dsn );
 ```
 
 The connection *is* a `PDO` object – with errors raised as exceptions by default, nested

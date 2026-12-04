@@ -16,7 +16,9 @@ use CeusMedia\Database\PDO\Connection;
 use CeusMedia\Database\PDO\DataSourceName;
 
 $dsn	= DataSourceName::getInstance( 'mysql', 'shop' )
-	->setHost( 'localhost' )->setUsername( 'myUser' )->setPassword( 'myPassword' );
+	->setHost( 'localhost' )
+	->setUsername( 'myUser' )
+	->setPassword( 'myPassword' );
 $client	= new Client( new Connection( $dsn ) );
 ```
 

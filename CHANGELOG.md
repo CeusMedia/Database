@@ -1,3 +1,11 @@
+## Version 0.8.0
+- Breaking changes:
+	- Require PHP ^8.5.
+	- PDO: Add validated public `DataSourceName` properties while preserving the existing getters and fluent
+	  setters; the `driver` property is read-only.
+- PHP:
+	- Use PHP 8.4 property hooks and asymmetric visibility, plus PHP 8.5 `array_first()` and `#[NoDiscard]`.
+
 ## Version 0.7.3
 - Breaking changes:
 	- PDO: Remove `BetterTable` (a concept only, never used in production) - use `Table`, which has all its methods.

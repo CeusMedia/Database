@@ -2,9 +2,9 @@ name: PHP Composer
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "0.8.x" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "0.8.x" ]
 
 permissions:
   contents: read
@@ -16,6 +16,13 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
+
+    - name: Set up PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.5'
+        extensions: mysqli, pdo_mysql
+        coverage: none
 
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
@@ -32,8 +39,8 @@ jobs:
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
 
-    # Add a test script to composer.json, for instance: "test": "vendor/bin/phpunit"
-    # Docs: https://getcomposer.org/doc/articles/scripts.md
+    - name: Run syntax check
+      run: composer dev:test-syntax
 
-    # - name: Run test suite
-    #   run: composer run-script test
+    - name: Run static analysis
+      run: composer dev:phpstan

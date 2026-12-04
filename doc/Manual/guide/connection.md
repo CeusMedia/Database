@@ -14,11 +14,14 @@ PDO still works – plus:
 use CeusMedia\Database\PDO\Connection;
 use CeusMedia\Database\PDO\DataSourceName;
 
-$dsn	= DataSourceName::getInstance( 'mysql', 'myDatabase' )
+$dsn	= DataSourceName::getInstance( 'mysql' )
+	->setDatabase( 'myDatabase' )
 	->setHost( 'localhost' )
-	->setPort( 3306 );
+	->setPort( 3306 )
+	->setUsername( 'myUser' )
+	->setPassword( 'myPassword' );
 
-$dbc	= new Connection( $dsn, 'myUser', 'myPassword' );
+$dbc	= new Connection( $dsn );
 ```
 
 Driver options can be given as fourth argument. They are merged with the default options in
@@ -41,8 +44,12 @@ $dbc	= new Connection( $dsn, 'myUser', 'myPassword', [
 Built in are `mysql`, `pgsql`, `sqlite`, `firebird`, `informix` and `oci`:
 
 ```php
-$dsn	= new DataSourceName( 'pgsql', 'myDatabase' );
-$dsn->setHost( 'myHost' )->setPort( 5432 )->setUsername( 'myUser' )->setPassword( 'myPassword' );
+$dsn	= new DataSourceName( 'pgsql' )
+	->setDatabase( 'myDatabase' )
+	->setHost( 'myHost' )
+	->setPort( 5432 )
+	->setUsername( 'myUser' )
+	->setPassword( 'myPassword' );
 $dbc	= new Connection( $dsn );                     // credentials taken from DSN object
 ```
 
@@ -53,6 +60,11 @@ $dsnString	= DataSourceName::renderStatic( 'pgsql', 'myDatabase', 'myHost', 5432
 ```
 
 The driver must be supported *and* loaded in PHP, otherwise a `RuntimeException` is thrown right away.
+Configure the nullable `database`, `host`, `port`, `username` and `password` fields with the fluent setters
+(`setDatabase()`, `setHost()`, `setPort()`, `setUsername()` and `setPassword()`) or assign their properties
+directly. The getters remain available; the `driver` property is read-only and can also be read with
+`getDriver()`. Property hooks reject NUL bytes in string values, and assigning `NULL` to a nullable property
+clears its value.
 
 !!! info "Safe against malformed parts"
     Every part (host, database, username, password) is checked for NUL bytes and, depending on the

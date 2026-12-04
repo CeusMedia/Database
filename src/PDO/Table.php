@@ -124,7 +124,7 @@ abstract class Table
 	 *	@return		void
 	 *	@throws		ReflectionException	if cache setup fails to create cache backend by set cache adapter class
 	 */
-	public function __construct( Connection|PDO $dbc, ?string $prefix = NULL, int|string $id = NULL )
+	public function __construct( Connection|PDO $dbc, ?string $prefix = NULL, int|string|null $id = NULL )
 	{
 		$this->checkTableSetup();
 		$this->setDatabase( $dbc, $prefix, $id );
@@ -1143,7 +1143,7 @@ abstract class Table
 	 *	@param		int|string|NULL		$id			ID to focus on
 	 *	@return		self
 	 */
-	protected function setDatabase( Connection|PDO $dbc, ?string $prefix = NULL, int|string $id = NULL ): self
+	protected function setDatabase( Connection|PDO $dbc, ?string $prefix = NULL, int|string|null $id = NULL ): self
 	{
 		$this->dbc		= $dbc;
 		$this->prefix	= (string) $prefix;

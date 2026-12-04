@@ -1,8 +1,8 @@
 # Database
 
-![Branch](https://img.shields.io/badge/Branch-0.7.x-blue?style=flat-square)
-![Release](https://img.shields.io/badge/Release-0.7.3-blue?style=flat-square)
-![PHP version](https://img.shields.io/badge/PHP-%5E8.3-blue?style=flat-square&color=777BB4)
+![Branch](https://img.shields.io/badge/Branch-0.8.x-blue?style=flat-square)
+![Release](https://img.shields.io/badge/Release-0.8.0-blue?style=flat-square)
+![PHP version](https://img.shields.io/badge/PHP-%5E8.5-blue?style=flat-square&color=777BB4)
 ![PHPStan level](https://img.shields.io/badge/PHPStan_level-9+strict-darkgreen?style=flat-square)
 [![Monthly downloads](https://img.shields.io/packagist/dt/ceus-media/database.svg?style=flat-square)](https://packagist.org/packages/ceus-media/database)
 [![Package version](https://img.shields.io/packagist/v/ceus-media/database.svg?style=flat-square)](https://packagist.org/packages/ceus-media/database)
@@ -24,7 +24,9 @@ class OrderTable extends Table
 	protected array $indices		= ['customerId', 'status'];
 }
 
-$dsn	= DataSourceName::getInstance( 'mysql', 'shop' )->setUsername( 'user' )->setPassword( 'password' );
+$dsn	= DataSourceName::getInstance( 'mysql', 'shop' )
+	->setUsername( 'user' )
+	->setPassword( 'password' );
 $dbc	= new Connection( $dsn );
 $orders	= new OrderTable( $dbc );
 
@@ -43,7 +45,7 @@ $topCustomers	= ( new Client( $dbc ) )->select( 'orders AS o' )
 
 ## Installation
 
-Requirements: PHP 8.3 or newer, extension `pdo` and the PDO driver of your database, eg. `pdo_mysql`.
+Requirements: PHP 8.5, extension `pdo` and the PDO driver of your database, eg. `pdo_mysql`.
 
 ```sh
 composer require ceus-media/database
@@ -72,6 +74,14 @@ Version 0.7.3 fixes SQL injections and silent errors, which needs some changes:
 - OSQL is rebuilt - see its [README](src/OSQL/README.md).
 
 See the [changelog](CHANGELOG.md) for all changes.
+
+## Upgrading to 0.8.x
+
+Version 0.8.x requires PHP 8.5 and adds validated properties to `DataSourceName`; the fluent setter and getter methods remain available:
+
+- Configure fields with fluent calls such as `$dsn->setHost( 'localhost' )`; the validated properties
+  (for example, `$dsn->host = 'localhost';`) are also available. Getters such as `$dsn->getHost()` remain.
+- The `driver` property is readable but cannot be changed after construction. Assign `NULL` to nullable properties to clear them.
 
 ## Deprecations
 

@@ -17,7 +17,7 @@
     "jabber": "cwuerker@ceusmedia.de"
   },
   "require": {
-    "php": "^8.3",
+    "php": "^8.5",
     "ext-pdo": "*",
     "ceus-media/common": "1.1.* | 1.1.x-dev",
     "ceus-media/cache": "0.7.* | 0.7.x-dev"
