@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "48e7cfc7b7e510427f7d68300449fa64",
+    "content-hash": "0f98d13931ee7d5a43feb917e6fb1fcd",
     "packages": [
         {
             "name": "ceus-media/cache",
@@ -270,31 +270,31 @@
     "packages-dev": [
         {
             "name": "ceus-media/doc-creator",
-            "version": "1.1.x-dev",
+            "version": "1.2.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CeusMedia/DocCreator.git",
-                "reference": "a7dea974c3fe57cb3595a2cec28f327fa372564d"
+                "reference": "bb3cc3f606a5883677c983e556410855ed6a4646"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CeusMedia/DocCreator/zipball/a7dea974c3fe57cb3595a2cec28f327fa372564d",
-                "reference": "a7dea974c3fe57cb3595a2cec28f327fa372564d",
+                "url": "https://api.github.com/repos/CeusMedia/DocCreator/zipball/bb3cc3f606a5883677c983e556410855ed6a4646",
+                "reference": "bb3cc3f606a5883677c983e556410855ed6a4646",
                 "shasum": ""
             },
             "require": {
-                "ceus-media/common": "^1.1 | 1.1.x-dev",
-                "ceus-media/markdown": "^0.2 | 0.2.x-dev | ^0.3 | 0.3.x-dev",
-                "ceus-media/php-parser": "^0.4 | 0.4.x-dev | ^0.5 | 0.5.x-dev",
-                "ceus-media/template-engine": "^0.5 | 0.5.x-dev | ^0.6 | 0.6.x-dev",
+                "ceus-media/common": "^1.2 | 1.2.x-dev",
+                "ceus-media/markdown": "^0.3 | 0.3.x-dev",
+                "ceus-media/php-parser": "dev-master",
+                "ceus-media/template-engine": "^0.7 | 0.7.x-dev",
                 "ext-zlib": "*",
-                "php": "^8.3"
+                "php": "^8.5"
             },
             "require-dev": {
                 "php-parallel-lint/php-parallel-lint": "*",
                 "phpstan/phpstan": "*",
                 "phpstan/phpstan-strict-rules": "*",
-                "phpunit/phpunit": "^10",
+                "phpunit/phpunit": "^13.5",
                 "rector/rector": "*"
             },
             "bin": [
@@ -322,9 +322,9 @@
                 "email": "office@ceusmedia.de",
                 "issues": "https://github.com/CeusMedia/DocCreator/issues",
                 "jabber": "cwuerker@ceusmedia.de",
-                "source": "https://github.com/CeusMedia/DocCreator/tree/1.1.x"
+                "source": "https://github.com/CeusMedia/DocCreator/tree/1.2.x"
             },
-            "time": "2025-02-10T13:03:49+00:00"
+            "time": "2026-12-07T00:18:54+00:00"
         },
         {
             "name": "ceus-media/markdown",
@@ -391,30 +391,31 @@
         },
         {
             "name": "ceus-media/php-parser",
-            "version": "0.5.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CeusMedia/PHP-Parser.git",
-                "reference": "5a44e7ee7452ca23ac193cbb456306ce13c28e1f"
+                "reference": "7758054ea7b1f5fcf526b36a8367194a05f8f068"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CeusMedia/PHP-Parser/zipball/5a44e7ee7452ca23ac193cbb456306ce13c28e1f",
-                "reference": "5a44e7ee7452ca23ac193cbb456306ce13c28e1f",
+                "url": "https://api.github.com/repos/CeusMedia/PHP-Parser/zipball/7758054ea7b1f5fcf526b36a8367194a05f8f068",
+                "reference": "7758054ea7b1f5fcf526b36a8367194a05f8f068",
                 "shasum": ""
             },
             "require": {
-                "ceus-media/common": "^1.1 | 1.1.x-dev",
+                "ceus-media/common": "^1.0 | 1.0.x-dev",
                 "ext-zlib": "*",
-                "php": "^8.3"
+                "php": "^8.1"
             },
             "require-dev": {
-                "ceus-media/doc-creator": "^1.1 | 1.1.x-dev",
+                "ceus-media/doc-creator": "^1.0 | 1.0.x-dev",
                 "php-parallel-lint/php-parallel-lint": "^1.3 | dev-master",
                 "phpstan/phpstan": "^1",
                 "phpstan/phpstan-strict-rules": "^1",
                 "phpunit/phpunit": "^10"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -443,27 +444,27 @@
                 "email": "office@ceusmedia.de",
                 "issues": "https://github.com/CeusMedia/PHP-Parser/issues",
                 "jabber": "cwuerker@ceusmedia.de",
-                "source": "https://github.com/CeusMedia/PHP-Parser/tree/0.5.0"
+                "source": "https://github.com/CeusMedia/PHP-Parser/tree/master"
             },
-            "time": "2025-02-10T09:44:41+00:00"
+            "time": "2025-02-10T08:57:09+00:00"
         },
         {
             "name": "ceus-media/template-engine",
-            "version": "0.6.1",
+            "version": "0.7.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CeusMedia/TemplateEngine.git",
-                "reference": "f1202cf8b1d675042d7416e18fd703d18a292334"
+                "reference": "db9544c145de837c46a7d69a9c7537d85a78891b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CeusMedia/TemplateEngine/zipball/f1202cf8b1d675042d7416e18fd703d18a292334",
-                "reference": "f1202cf8b1d675042d7416e18fd703d18a292334",
+                "url": "https://api.github.com/repos/CeusMedia/TemplateEngine/zipball/db9544c145de837c46a7d69a9c7537d85a78891b",
+                "reference": "db9544c145de837c46a7d69a9c7537d85a78891b",
                 "shasum": ""
             },
             "require": {
-                "ceus-media/common": "^1.1 | 1.1.x-dev",
-                "php": "^8.3",
+                "ceus-media/common": "^1.2 | 1.2.x-dev",
+                "php": "^8.5",
                 "psr/simple-cache": "^3.0"
             },
             "require-dev": {
@@ -503,9 +504,9 @@
                 "email": "office@ceusmedia.de",
                 "issues": "https://github.com/CeusMedia/TemplateEngine/issues",
                 "jabber": "cwuerker@ceusmedia.de",
-                "source": "https://github.com/CeusMedia/TemplateEngine/tree/0.6.1"
+                "source": "https://github.com/CeusMedia/TemplateEngine/tree/0.7.x"
             },
-            "time": "2026-11-14T10:45:03+00:00"
+            "time": "2026-12-05T11:02:24+00:00"
         },
         {
             "name": "dflydev/dot-access-data",

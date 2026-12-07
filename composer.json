@@ -24,7 +24,7 @@
   },
   "require-dev": {
     "ext-mysqli": "*",
-    "ceus-media/doc-creator": "1.1.* | 1.1.x-dev",
+    "ceus-media/doc-creator": "1.2.* | 1.2.x-dev",
     "phpunit/phpunit": "^12",
     "phpstan/phpstan": "^2",
     "phpstan/phpstan-strict-rules": "^2",
