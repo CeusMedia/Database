@@ -5,6 +5,11 @@
 	  setters; the `driver` property is read-only.
 - PHP:
 	- Use PHP 8.4 property hooks and asymmetric visibility, plus PHP 8.5 `array_first()` and `#[NoDiscard]`.
+- PDO:
+	- Fix logging errors when SQL or PDO error codes are integers.
+- General:
+	- Update dependencies, including `ceus-media/common` 1.2 and `ceus-media/cache` 0.8.
+	- Update tests for PHPUnit 13 and PHP 8.5 compatibility.
 
 ## Version 0.7.3
 - Breaking changes:
