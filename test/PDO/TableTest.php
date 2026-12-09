@@ -461,14 +461,14 @@ class TableTest extends TestCase
 	public function testGetAllByIndicesWithSingleAliasedFieldMissingFromResult(): void
 	{
 		$this->expectException( \RangeException::class );
-		$this->expectExceptionMessage( 'Field "not_a_real_column" is not an column of result set' );
+		$this->expectExceptionMessageIsOrContains( 'Field "not_a_real_column" is not an column of result set' );
 		$this->table->getAllByIndices( ['topic' => 'start'], [], [], ['topic AS not_a_real_column'] );
 	}
 
 	public function testGetAllByIndicesExceptionOnSingleFieldAliasCollidingWithColumn(): void
 	{
 		$this->expectException( \DomainException::class );
-		$this->expectExceptionMessage( 'Field "topic AS label" is not possible since label is a column' );
+		$this->expectExceptionMessageIsOrContains( 'Field "topic AS label" is not possible since label is a column' );
 		$this->table->getAllByIndices( ['topic' => 'start'], [], [], ['topic AS label'] );
 	}
 
@@ -830,14 +830,14 @@ class TableTest extends TestCase
 	public function testConstructThrowsExceptionOnMissingTableName(): void
 	{
 		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessage( 'No table name set' );
+		$this->expectExceptionMessageIsOrContains( 'No table name set' );
 		new TableWithNoName( $this->connection );
 	}
 
 	public function testConstructThrowsExceptionOnMissingColumns(): void
 	{
 		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessage( 'No table columns set' );
+		$this->expectExceptionMessageIsOrContains( 'No table columns set' );
 		new TableWithNoColumns( $this->connection );
 	}
 

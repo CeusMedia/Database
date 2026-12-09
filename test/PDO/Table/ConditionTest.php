@@ -111,7 +111,7 @@ class ConditionTest extends TestCase
 	public function testUnknownConditionKeyException(): void
 	{
 		$this->expectException( DomainException::class );
-		$this->expectExceptionMessage( 'Condition key "not_a_column" is not a column of table "transactions"' );
+		$this->expectExceptionMessageIsOrContains( 'Condition key "not_a_column" is not a column of table "transactions"' );
 		$this->getConditionQuery( ['not_a_column' => 1] );
 	}
 
@@ -125,7 +125,7 @@ class ConditionTest extends TestCase
 	public function testFunctionConditionExceptionIfNotAllowed(): void
 	{
 		$this->expectException( DomainException::class );
-		$this->expectExceptionMessage( 'Function condition "COUNT(*)" is not allowed here' );
+		$this->expectExceptionMessageIsOrContains( 'Function condition "COUNT(*)" is not allowed here' );
 		$this->getConditionQuery( ['COUNT(*)' => 1] );
 	}
 
@@ -139,14 +139,14 @@ class ConditionTest extends TestCase
 	public function testFunctionConditionExceptionOnNotAllowedFunction(): void
 	{
 		$this->expectException( DomainException::class );
-		$this->expectExceptionMessage( 'not allowed' );
+		$this->expectExceptionMessageIsOrContains( 'not allowed' );
 		$this->getConditionQuery( ['SLEEP(id)' => 1], TRUE );
 	}
 
 	public function testFunctionConditionExceptionOnInvalidColumn(): void
 	{
 		$this->expectException( DomainException::class );
-		$this->expectExceptionMessage( 'not an existing column' );
+		$this->expectExceptionMessageIsOrContains( 'not an existing column' );
 		$this->getConditionQuery( ['MAX(password)' => 1], TRUE );
 	}
 
@@ -154,7 +154,7 @@ class ConditionTest extends TestCase
 	{
 		$method	= new ReflectionMethod( $this->reader, 'secureFunctionCondition' );
 		$this->expectException( DomainException::class );
-		$this->expectExceptionMessage( 'Invalid function condition' );
+		$this->expectExceptionMessageIsOrContains( 'Invalid function condition' );
 		$method->invoke( $this->reader, 'MAX(id); DROP TABLE x', ['id'] );
 	}
 
@@ -219,7 +219,7 @@ class ConditionTest extends TestCase
 	{
 		$method	= new ReflectionMethod( $this->reader, 'secureValue' );
 		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessage( 'Encoding value as JSON failed' );
+		$this->expectExceptionMessageIsOrContains( 'Encoding value as JSON failed' );
 		$method->invoke( $this->reader, ['invalid' => "\xB1\x31"] );
 	}
 

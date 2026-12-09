@@ -1369,7 +1369,7 @@ class ReaderTest extends TestCase
 		$method		= new \ReflectionMethod( $this->reader, 'applyFetchModeClassOnResultSet' );
 		$statement	= $this->connection->query( 'SELECT * FROM transactions' );
 		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessage( 'No entity class set' );
+		$this->expectExceptionMessageIsOrContains( 'No entity class set' );
 		$method->invoke( $this->reader, $statement, FALSE );
 	}
 

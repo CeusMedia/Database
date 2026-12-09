@@ -50,7 +50,7 @@ class DataSourceNameTest extends BaseTestCase
 	public function testConstructThrowsExceptionOnUnsupportedDriver(): void
 	{
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'PDO driver "not_a_real_driver" is not supported' );
+		$this->expectExceptionMessageIsOrContains( 'PDO driver "not_a_real_driver" is not supported' );
 		new DataSourceName( 'not_a_real_driver' );
 	}
 
@@ -68,7 +68,7 @@ class DataSourceNameTest extends BaseTestCase
 			self::markTestSkipped( 'All supported PDO drivers are loaded' );
 
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'PDO driver "'.$notLoaded[0].'" is not loaded' );
+		$this->expectExceptionMessageIsOrContains( 'PDO driver "'.$notLoaded[0].'" is not loaded' );
 		new DataSourceName( $notLoaded[0] );
 	}
 
@@ -131,7 +131,7 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= $this->createDsn( 'mysql', ['host' => 'local;host', 'database' => 'mydb'] );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'DSN value "local;host" must not contain ";" or "="' );
+		$this->expectExceptionMessageIsOrContains( 'DSN value "local;host" must not contain ";" or "="' );
 		self::assertSame( '', $dsn->render() );
 	}
 
@@ -212,7 +212,7 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= $this->createDsn( 'sqlite' );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'No sqlite file set (using the $database parameter or ->database property)' );
+		$this->expectExceptionMessageIsOrContains( 'No sqlite file set (using the $database parameter or ->database property)' );
 		self::assertSame( '', $dsn->render() );
 	}
 
@@ -234,7 +234,7 @@ class DataSourceNameTest extends BaseTestCase
 		$dsn		= $this->createDsn( 'odbc' );
 		$reflection	= new \ReflectionMethod( $dsn, 'renderDsnForOdbc' );
 		$this->expectException( \Exception::class );
-		$this->expectExceptionMessage( 'Not yet implemented' );
+		$this->expectExceptionMessageIsOrContains( 'Not yet implemented' );
 		$reflection->invoke( $dsn );
 	}
 
@@ -242,7 +242,7 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'DSN value "database" must not contain a NUL byte' );
+		$this->expectExceptionMessageIsOrContains( 'DSN value "database" must not contain a NUL byte' );
 		$dsn->database = "bad\0name";
 	}
 
@@ -250,7 +250,7 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'DSN value "host" must not contain a NUL byte' );
+		$this->expectExceptionMessageIsOrContains( 'DSN value "host" must not contain a NUL byte' );
 		$dsn->host = "bad\0host";
 	}
 
@@ -258,7 +258,7 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'DSN value "username" must not contain a NUL byte' );
+		$this->expectExceptionMessageIsOrContains( 'DSN value "username" must not contain a NUL byte' );
 		$dsn->username = "bad\0user";
 	}
 
@@ -266,7 +266,7 @@ class DataSourceNameTest extends BaseTestCase
 	{
 		$dsn	= new DataSourceName( 'mysql' );
 		$this->expectException( RuntimeException::class );
-		$this->expectExceptionMessage( 'DSN value "password" must not contain a NUL byte' );
+		$this->expectExceptionMessageIsOrContains( 'DSN value "password" must not contain a NUL byte' );
 		$dsn->password = "bad\0pass";
 	}
 

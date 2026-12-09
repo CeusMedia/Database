@@ -291,7 +291,7 @@ class ConnectionTest extends TestCase
 	public function testTransactionNestedWithCaughtInnerFailureFailsOnCommit(): void
 	{
 		$this->expectException( \RuntimeException::class );
-		$this->expectExceptionMessage( 'nested transaction' );
+		$this->expectExceptionMessageIsOrContains( 'nested transaction' );
 		try{
 			$this->connection->transaction( function( Connection $dbc ){
 				$dbc->exec( "INSERT INTO transactions (topic,label) VALUES ('outer','rolled back')" );
